@@ -1,0 +1,131 @@
+{
+  "timestamp": "2024-03-15T03:42:18.123456",
+  "system_state": "HUNG",
+  "total_threads": 5,
+  "threads": [
+    {
+      "thread_id": "Thread-1",
+      "thread_name": "BatchProcessor-1",
+      "state": "BLOCKED",
+      "stack_trace": [
+        {
+          "function": "process_batch",
+          "file": "pipeline.py",
+          "line": 145,
+          "code": "with self.db_lock:"
+        },
+        {
+          "function": "acquire_database_connection",
+          "file": "database.py",
+          "line": 78,
+          "code": "lock.acquire()"
+        }
+      ],
+      "waiting_for": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "held_by": "Thread-2"
+      },
+      "locks_held": [
+        {
+          "lock_id": "batch_lock_0x7f8a1a",
+          "acquired_at": "2024-03-15T03:42:15.500000"
+        }
+      ]
+    },
+    {
+      "thread_id": "Thread-2",
+      "thread_name": "BatchProcessor-2",
+      "state": "BLOCKED",
+      "stack_trace": [
+        {
+          "function": "process_batch",
+          "file": "pipeline.py",
+          "line": 152,
+          "code": "with self.batch_lock:"
+        },
+        {
+          "function": "synchronize_batch_state",
+          "file": "pipeline.py",
+          "line": 201,
+          "code": "lock.acquire()"
+        }
+      ],
+      "waiting_for": {
+        "lock_id": "batch_lock_0x7f8a1a",
+        "held_by": "Thread-1"
+      },
+      "locks_held": [
+        {
+          "lock_id": "db_lock_0x7f8a2c",
+          "acquired_at": "2024-03-15T03:42:14.800000"
+        }
+      ]
+    },
+    {
+      "thread_id": "Thread-3",
+      "thread_name": "BatchProcessor-3",
+      "state": "WAITING",
+      "stack_trace": [
+        {
+          "function": "process_batch",
+          "file": "pipeline.py",
+          "line": 145,
+          "code": "with self.db_lock:"
+        },
+        {
+          "function": "acquire_database_connection",
+          "file": "database.py",
+          "line": 78,
+          "code": "lock.acquire()"
+        }
+      ],
+      "waiting_for": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "held_by": "Thread-2"
+      },
+      "locks_held": []
+    },
+    {
+      "thread_id": "MainThread",
+      "thread_name": "MainThread",
+      "state": "WAITING",
+      "stack_trace": [
+        {
+          "function": "shutdown",
+          "file": "pipeline.py",
+          "line": 305,
+          "code": "executor.shutdown(wait=True)"
+        },
+        {
+          "function": "wait",
+          "file": "concurrent/futures/_base.py",
+          "line": 435,
+          "code": "self._condition.wait(timeout)"
+        }
+      ],
+      "waiting_for": {
+        "resource": "ThreadPoolExecutor completion",
+        "waiting_on_threads": ["Thread-1", "Thread-2", "Thread-3"]
+      },
+      "locks_held": []
+    },
+    {
+      "thread_id": "Thread-4",
+      "thread_name": "MonitorThread",
+      "state": "RUNNABLE",
+      "stack_trace": [
+        {
+          "function": "monitor_health",
+          "file": "monitoring.py",
+          "line": 56,
+          "code": "time.sleep(5)"
+        }
+      ],
+      "waiting_for": null,
+      "locks_held": []
+    }
+  ],
+  "deadlock_detected": true,
+  "deadlock_participants": ["Thread-1", "Thread-2"],
+  "deadlock_pattern": "circular_wait"
+}

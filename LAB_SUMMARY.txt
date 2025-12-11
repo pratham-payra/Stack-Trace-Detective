@@ -1,0 +1,156 @@
+================================================================================
+STACK TRACE DETECTIVE: DEBUGGING MULTITHREADED PIPELINE FAILURES
+Lab Setup Complete - Ready for Practice!
+================================================================================
+
+PROJECT LOCATION: c:\Users\prath\c24_debug_root
+
+QUICK START:
+1. Open stack_trace_debugger.py in your editor
+2. Implement functions marked with # TODO
+3. Run: python stack_trace_debugger.py
+4. Test: python tests/test_debugger.py
+
+================================================================================
+FILE OVERVIEW
+================================================================================
+
+DOCUMENTATION (Read First):
+  README.md                - Complete lab instructions
+  QUICKSTART.md            - 3-step getting started guide  
+  VISUAL_GUIDE.md          - Deadlock explanation with diagrams
+  PROJECT_STRUCTURE.md     - Detailed file descriptions
+
+YOUR WORKSPACE:
+  stack_trace_debugger.py  - Implement your solutions here!
+
+REFERENCE:
+  reference_solution.py    - Complete solution (check after trying)
+
+DATA FILES:
+  data/stack_trace_data.json  - Stack trace from hung pipeline
+  data/pipeline_logs.json     - Application logs
+
+TESTING:
+  tests/test_debugger.py   - Unit tests to verify your work
+
+================================================================================
+ACTIVITIES OVERVIEW
+================================================================================
+
+ACTIVITY 1: Stack Trace Pattern Recognition (5-7 min)
+  - Identify deadlocked threads from stack trace
+  - Extract thread states
+  - Analyze lock dependencies
+  
+ACTIVITY 2: Log Correlation Analysis (5-7 min)
+  - Create timeline of thread activities
+  - Track lock acquisition sequences
+  - Identify timing anomalies
+
+ACTIVITY 3: Root Cause Documentation (5-6 min)
+  - Generate debugging report
+  - Implement real-time deadlock detection
+  - Recommend fixes
+
+TOTAL TIME: 15-20 minutes
+
+================================================================================
+THE SCENARIO
+================================================================================
+
+You're debugging a data pipeline that processes customer transactions using
+ThreadPoolExecutor. The pipeline has started hanging during peak hours due to
+a deadlock between Thread-1 and Thread-2:
+
+  Thread-1: Holds batch_lock, wants db_lock
+  Thread-2: Holds db_lock, wants batch_lock
+  Result: CIRCULAR WAIT = DEADLOCK!
+
+Your job: Analyze stack traces and logs to identify and document the issue.
+
+================================================================================
+LEARNING OUTCOMES
+================================================================================
+
+By completing this lab, you will:
+  ✓ Analyze stack traces to identify deadlock patterns
+  ✓ Correlate logs with thread activities
+  ✓ Understand circular wait conditions
+  ✓ Generate actionable debugging reports
+  ✓ Implement deadlock detection algorithms
+
+================================================================================
+SUCCESS CHECKLIST
+================================================================================
+
+[ ] Data files load successfully
+[ ] Identified Thread-1 and Thread-2 as deadlocked
+[ ] Created timeline showing lock acquisition sequence
+[ ] Generated comprehensive debugging report
+[ ] Implemented deadlock detection function
+[ ] All tests pass
+
+================================================================================
+COMMANDS TO RUN
+================================================================================
+
+# Run your implementation
+python stack_trace_debugger.py
+
+# Run the reference solution (to see expected output)
+python reference_solution.py
+
+# Run tests to verify your work
+python tests/test_debugger.py
+
+================================================================================
+TIPS FOR SUCCESS
+================================================================================
+
+1. Read the data files first to understand the structure
+2. Implement one function at a time and test incrementally
+3. Use print statements to debug your logic
+4. Draw the lock dependency graph on paper
+5. Check VISUAL_GUIDE.md if you're confused about the deadlock
+6. Only look at reference_solution.py if you're really stuck
+
+================================================================================
+COMMON PITFALLS TO AVOID
+================================================================================
+
+✗ Trying to implement all functions at once
+✗ Not testing after each function
+✗ Ignoring the data file structure
+✗ Forgetting to handle empty/None cases
+✗ Not understanding circular dependencies
+
+✓ Implement incrementally
+✓ Test frequently
+✓ Study the sample data
+✓ Add defensive checks
+✓ Visualize the dependency graph
+
+================================================================================
+NEED HELP?
+================================================================================
+
+Stuck on Activity 1? → Check data/stack_trace_data.json structure
+Stuck on Activity 2? → Review data/pipeline_logs.json format
+Don't understand deadlock? → Read VISUAL_GUIDE.md
+Want to see expected output? → Run reference_solution.py
+Tests failing? → Compare your output with expected results
+
+================================================================================
+READY TO START?
+================================================================================
+
+1. Open: stack_trace_debugger.py
+2. Find: # TODO: Implement this function
+3. Code: Implement the function logic
+4. Test: python stack_trace_debugger.py
+5. Verify: python tests/test_debugger.py
+
+Good luck, and happy debugging! 🔍
+
+================================================================================

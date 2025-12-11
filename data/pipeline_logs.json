@@ -1,0 +1,191 @@
+{
+  "logs": [
+    {
+      "timestamp": "2024-03-15T03:42:10.100000",
+      "level": "INFO",
+      "thread_id": "MainThread",
+      "message": "Starting batch processing pipeline with 3 worker threads"
+    },
+    {
+      "timestamp": "2024-03-15T03:42:10.250000",
+      "level": "INFO",
+      "thread_id": "Thread-1",
+      "message": "BatchProcessor-1 initialized",
+      "context": {
+        "batch_id": "batch_001",
+        "records": 1000
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:10.300000",
+      "level": "INFO",
+      "thread_id": "Thread-2",
+      "message": "BatchProcessor-2 initialized",
+      "context": {
+        "batch_id": "batch_002",
+        "records": 1200
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:10.350000",
+      "level": "INFO",
+      "thread_id": "Thread-3",
+      "message": "BatchProcessor-3 initialized",
+      "context": {
+        "batch_id": "batch_003",
+        "records": 950
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:14.500000",
+      "level": "DEBUG",
+      "thread_id": "Thread-2",
+      "message": "Attempting to acquire db_lock",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "action": "acquire"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:14.800000",
+      "level": "DEBUG",
+      "thread_id": "Thread-2",
+      "message": "Successfully acquired db_lock",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "action": "acquired",
+        "wait_time_ms": 300
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:15.200000",
+      "level": "INFO",
+      "thread_id": "Thread-2",
+      "message": "Processing batch records",
+      "context": {
+        "batch_id": "batch_002",
+        "records_processed": 450,
+        "records_remaining": 750
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:15.400000",
+      "level": "DEBUG",
+      "thread_id": "Thread-1",
+      "message": "Attempting to acquire batch_lock",
+      "context": {
+        "lock_id": "batch_lock_0x7f8a1a",
+        "action": "acquire"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:15.500000",
+      "level": "DEBUG",
+      "thread_id": "Thread-1",
+      "message": "Successfully acquired batch_lock",
+      "context": {
+        "lock_id": "batch_lock_0x7f8a1a",
+        "action": "acquired",
+        "wait_time_ms": 100
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:15.800000",
+      "level": "INFO",
+      "thread_id": "Thread-1",
+      "message": "Synchronizing batch state",
+      "context": {
+        "batch_id": "batch_001",
+        "operation": "sync_state"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:16.100000",
+      "level": "DEBUG",
+      "thread_id": "Thread-1",
+      "message": "Attempting to acquire db_lock",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "action": "acquire",
+        "note": "Still holding batch_lock"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:16.500000",
+      "level": "DEBUG",
+      "thread_id": "Thread-2",
+      "message": "Attempting to acquire batch_lock",
+      "context": {
+        "lock_id": "batch_lock_0x7f8a1a",
+        "action": "acquire",
+        "note": "Still holding db_lock"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:17.000000",
+      "level": "WARNING",
+      "thread_id": "Thread-1",
+      "message": "Waiting for db_lock - timeout approaching",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "wait_time_ms": 900,
+        "held_by": "Thread-2"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:17.200000",
+      "level": "WARNING",
+      "thread_id": "Thread-2",
+      "message": "Waiting for batch_lock - timeout approaching",
+      "context": {
+        "lock_id": "batch_lock_0x7f8a1a",
+        "wait_time_ms": 700,
+        "held_by": "Thread-1"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:17.800000",
+      "level": "DEBUG",
+      "thread_id": "Thread-3",
+      "message": "Attempting to acquire db_lock",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "action": "acquire"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:18.000000",
+      "level": "WARNING",
+      "thread_id": "Thread-3",
+      "message": "Waiting for db_lock",
+      "context": {
+        "lock_id": "db_lock_0x7f8a2c",
+        "wait_time_ms": 200,
+        "held_by": "Thread-2"
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:18.123456",
+      "level": "ERROR",
+      "thread_id": "MainThread",
+      "message": "Pipeline hang detected - capturing stack traces",
+      "context": {
+        "hung_threads": ["Thread-1", "Thread-2"],
+        "waiting_threads": ["Thread-3"],
+        "deadlock_suspected": true
+      }
+    },
+    {
+      "timestamp": "2024-03-15T03:42:20.000000",
+      "level": "CRITICAL",
+      "thread_id": "MainThread",
+      "message": "Deadlock confirmed - initiating emergency shutdown",
+      "context": {
+        "deadlock_participants": ["Thread-1", "Thread-2"],
+        "affected_batches": ["batch_001", "batch_002"],
+        "records_lost": 0,
+        "recovery_action": "restart_pipeline"
+      }
+    }
+  ]
+}
